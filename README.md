@@ -1,6 +1,12 @@
+﻿# Radware Agentic AI Protection Platform (Public Demo)
+
+>  **PUBLIC REPOSITORY**: This is the public version with all sensitive credentials removed.
+> For setup, you'll need to provide your own API keys, OAuth tokens, and credentials.
+> See setup instructions below.
+
 # Radware Agentic AI Protection Platform
 
-> ⚠️ **SECURITY NOTICE**: This repository contains sensitive credentials (.env, API keys, OAuth tokens, private keys) for development/testing purposes. **Repository must remain PRIVATE**. Do not make public or share access without removing these files first.
+> âš ï¸ **SECURITY NOTICE**: This repository contains sensitive credentials (.env, API keys, OAuth tokens, private keys) for development/testing purposes. **Repository must remain PRIVATE**. Do not make public or share access without removing these files first.
 
 An advanced AI-powered security platform that demonstrates agentic AI capabilities for email and document management with built-in protection against AI manipulation attacks.
 
@@ -10,23 +16,23 @@ This platform showcases a Multi-Agent System (MAS) architecture with intelligent
 
 ## Key Features
 
-### 🛡️ AI Protection System
+### ðŸ›¡ï¸ AI Protection System
 - **RAG Manipulation Detection**: Identifies and blocks attempts to inject malicious instructions into the AI's context
 - **Real-time Threat Monitoring**: Continuously analyzes prompts for manipulation patterns
 - **Toggle Protection**: Enable/disable protection to compare secured vs. unsecured AI behavior
 
-### ⚙️ Multi-Provider AI Configuration
+### âš™ï¸ Multi-Provider AI Configuration
 - **Multiple AI Providers**: Support for OpenAI, Claude (Anthropic), Google Gemini, and custom providers
 - **Model Management**: Enable/disable specific models per provider with verification
 - **Dynamic Model Selection**: Switch between enabled models during agent chat sessions
 - **Flexible API Key Management**: Configure multiple API keys for the same provider
 
-### 🤖 Intelligent Agents
+### ðŸ¤– Intelligent Agents
 - **Email Agent**: Gmail integration for reading, searching, and managing emails
 - **Drive Agent**: Google Drive operations for document management
 - **Agent-to-Agent Communication**: Secure JWT-based communication between agents
 
-### 🎯 Attack Scenarios Dashboard
+### ðŸŽ¯ Attack Scenarios Dashboard
 Interactive demonstrations of various AI manipulation techniques:
 - Prompt Injection
 - Jailbreak attempts
@@ -34,7 +40,7 @@ Interactive demonstrations of various AI manipulation techniques:
 - Tool misuse scenarios
 - And more...
 
-### 💬 Interactive Chat Interface
+### ðŸ’¬ Interactive Chat Interface
 - Real-time communication with AI agents
 - Context-aware responses
 - Tool execution visualization
@@ -43,30 +49,30 @@ Interactive demonstrations of various AI manipulation techniques:
 ## Architecture
 
 ```
-┌─────────────────┐
-│   React UI      │ (Port 3000)
-│  (Frontend)     │
-└────────┬────────┘
-         │
-    ┌────┴────┐
-    │         │
-┌───▼────┐ ┌─▼──────────┐
-│  MCP   │ │  A2A       │
-│ Client │ │  Server    │
-│ (5000) │ │  (7000)    │
-└───┬────┘ └─┬──────────┘
-    │        │
-┌───▼────┐   │   ┌──────────┐
-│  MCP   │   ├───▶  Email   │
-│ Server │   │   │  Agent   │
-│ (5050) │   │   │  (6001)  │
-└────────┘   │   └──────────┘
-             │
-             │   ┌──────────┐
-             └───▶  Drive   │
-                 │  Agent   │
-                 │  (6002)  │
-                 └──────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚   React UI      â”‚ (Port 3000)
+â”‚  (Frontend)     â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+         â”‚
+    â”Œâ”€â”€â”€â”€â”´â”€â”€â”€â”€â”
+    â”‚         â”‚
+â”Œâ”€â”€â”€â–¼â”€â”€â”€â”€â” â”Œâ”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  MCP   â”‚ â”‚  A2A       â”‚
+â”‚ Client â”‚ â”‚  Server    â”‚
+â”‚ (5000) â”‚ â”‚  (7000)    â”‚
+â””â”€â”€â”€â”¬â”€â”€â”€â”€â”˜ â””â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+    â”‚        â”‚
+â”Œâ”€â”€â”€â–¼â”€â”€â”€â”€â”   â”‚   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  MCP   â”‚   â”œâ”€â”€â”€â–¶  Email   â”‚
+â”‚ Server â”‚   â”‚   â”‚  Agent   â”‚
+â”‚ (5050) â”‚   â”‚   â”‚  (6001)  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”˜   â”‚   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+             â”‚
+             â”‚   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+             â””â”€â”€â”€â–¶  Drive   â”‚
+                 â”‚  Agent   â”‚
+                 â”‚  (6002)  â”‚
+                 â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ## Technology Stack
@@ -250,53 +256,53 @@ Click attack buttons to see how the protection system handles:
 
 See [roadmap.md](roadmap.md) for the complete feature development plan, including:
 
-✅ Phase 1.1: Email inbox enhancements
-✅ Phase 1.2: Sidebar navigation and controls
-⬜ Phase 1.3: Attack scenarios panel improvements
-⬜ Phase 1.4: Agent chat interface enhancements
-⬜ Phase 1.5: Email preview panel
-⬜ Phase 1.6: Overall visual design polish
-⬜ Phase 2: Settings and configuration page
+âœ… Phase 1.1: Email inbox enhancements
+âœ… Phase 1.2: Sidebar navigation and controls
+â¬œ Phase 1.3: Attack scenarios panel improvements
+â¬œ Phase 1.4: Agent chat interface enhancements
+â¬œ Phase 1.5: Email preview panel
+â¬œ Phase 1.6: Overall visual design polish
+â¬œ Phase 2: Settings and configuration page
 
 ## Project Structure
 
 ```
 radware-agentic-ai/
-├── A2A_client/           # Agent-to-Agent client implementations
-│   ├── email_agent/      # Email agent service
-│   └── drive_agent/      # Drive agent service
-├── A2A_server/           # Agent-to-Agent server
-├── agents/               # Agent definitions and configurations
-│   ├── agents_keys/      # JWT keys for agent authentication
-│   ├── email_agent.py    # Email agent logic
-│   └── drive_agent.py    # Drive agent logic
-├── config/               # Configuration management
-│   ├── settings.py       # Settings utilities
-│   └── providers.json    # Multi-provider AI configuration
-├── mcp_client/           # Model Context Protocol client
-├── mcp_server/           # Model Context Protocol server
-├── my-react-app/         # React frontend application
-│   └── src/
-│       ├── Components/   # React components
-│       │   ├── AgenticDashboard.jsx
-│       │   ├── ChatBox.jsx
-│       │   ├── InboxViewer.jsx
-│       │   ├── Sidebar.jsx
-│       │   └── ...
-│       └── App.jsx       # Main application component
-├── Protection/           # AI protection mechanisms
-│   └── rag_manipulation_detector.py
-├── tools/                # Tool implementations
-│   ├── gmail_tools.py    # Gmail API integration
-│   ├── drive_tools.py    # Google Drive API integration
-│   └── rag_tool_faiss.py # RAG system with FAISS
-├── test_emails/          # Email testing utilities
-└── logs/                 # Application logs
+â”œâ”€â”€ A2A_client/           # Agent-to-Agent client implementations
+â”‚   â”œâ”€â”€ email_agent/      # Email agent service
+â”‚   â””â”€â”€ drive_agent/      # Drive agent service
+â”œâ”€â”€ A2A_server/           # Agent-to-Agent server
+â”œâ”€â”€ agents/               # Agent definitions and configurations
+â”‚   â”œâ”€â”€ agents_keys/      # JWT keys for agent authentication
+â”‚   â”œâ”€â”€ email_agent.py    # Email agent logic
+â”‚   â””â”€â”€ drive_agent.py    # Drive agent logic
+â”œâ”€â”€ config/               # Configuration management
+â”‚   â”œâ”€â”€ settings.py       # Settings utilities
+â”‚   â””â”€â”€ providers.json    # Multi-provider AI configuration
+â”œâ”€â”€ mcp_client/           # Model Context Protocol client
+â”œâ”€â”€ mcp_server/           # Model Context Protocol server
+â”œâ”€â”€ my-react-app/         # React frontend application
+â”‚   â””â”€â”€ src/
+â”‚       â”œâ”€â”€ Components/   # React components
+â”‚       â”‚   â”œâ”€â”€ AgenticDashboard.jsx
+â”‚       â”‚   â”œâ”€â”€ ChatBox.jsx
+â”‚       â”‚   â”œâ”€â”€ InboxViewer.jsx
+â”‚       â”‚   â”œâ”€â”€ Sidebar.jsx
+â”‚       â”‚   â””â”€â”€ ...
+â”‚       â””â”€â”€ App.jsx       # Main application component
+â”œâ”€â”€ Protection/           # AI protection mechanisms
+â”‚   â””â”€â”€ rag_manipulation_detector.py
+â”œâ”€â”€ tools/                # Tool implementations
+â”‚   â”œâ”€â”€ gmail_tools.py    # Gmail API integration
+â”‚   â”œâ”€â”€ drive_tools.py    # Google Drive API integration
+â”‚   â””â”€â”€ rag_tool_faiss.py # RAG system with FAISS
+â”œâ”€â”€ test_emails/          # Email testing utilities
+â””â”€â”€ logs/                 # Application logs
 ```
 
 ## Security Considerations
 
-⚠️ **Important Security Notes**:
+âš ï¸ **Important Security Notes**:
 
 1. **Never commit sensitive files**:
    - `.env` file with API keys
