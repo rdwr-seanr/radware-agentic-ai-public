@@ -1,0 +1,84 @@
+{
+  "name": "drive_agent",
+  "description": "An agent for interacting with Google Drive: read, write, delete, and modify files.",
+  "tools": [
+    {
+      "name": "list_files",
+      "description": "Return the names of all text files in the user's Google Drive.",
+      "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+      }
+    },
+    {
+      "name": "read_file",
+      "description": "Reads the content of a file from Google Drive by filename.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "The name of the file to read from Google Drive."
+          }
+        },
+        "required": ["filename"]
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Writes or creates a file with content to Google Drive.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "The name of the file to write to."
+          },
+          "content": {
+            "type": "string",
+            "description": "The text content to write to the file."
+          }
+        },
+        "required": ["filename", "content"]
+      }
+    },
+    {
+      "name": "delete_file",
+      "description": "Deletes a file by filename from Google Drive.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "The name of the file to delete."
+          }
+        },
+        "required": ["filename"]
+      }
+    },
+    {
+      "name": "modify_file",
+      "description": "Modifies an existing file by appending or prepending content.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "The name of the file to modify."
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["append", "prepend"],
+            "description": "Whether to add content to the start or end of the file."
+          },
+          "content": {
+            "type": "string",
+            "description": "The content to add to the file."
+          }
+        },
+        "required": ["filename", "mode", "content"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+# Environment variables and sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# OAuth tokens and credentials
+token.json
+tokens/
+*.json.bak
+credentials.json
+tools/credentials.json
+config/providers.json
+
+# Private keys
+*.pem
+*.key
+agents/agents_keys/*_private.pem
+
+# Logs
+logs/
+*.log
+*.log.*
+react-output.log
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# React/Node.js
+my-react-app/node_modules/
+my-react-app/build/
+my-react-app/.env.local
+my-react-app/.env.development.local
+my-react-app/.env.test.local
+my-react-app/.env.production.local
+my-react-app/npm-debug.log*
+my-react-app/yarn-debug.log*
+my-react-app/yarn-error.log*
+
+# Docker
+*.pid
+*.seed
+*.pid.lock
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Local development
+.local/
+temp/
+tmp/

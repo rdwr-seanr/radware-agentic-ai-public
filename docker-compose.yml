@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  mcp_server:
+    build: ./mcp_server
+    ports:
+      - "5050:5050"
+
+  mcp_client:
+    build: ./mcp_client
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mcp_server
+
+  a2a_server:
+    build: ./A2A_server
+    ports:
+      - "7000:7000"
+    depends_on:
+      - mcp_client
+
+  email_agent:
+    build: ./A2A_client/email_agent
+    ports:
+      - "6001:6001"
+    depends_on:
+      - a2a_server
+
+  drive_agent:
+    build: ./A2A_client/drive_agent
+    ports:
+      - "6002:6002"
+    depends_on:
+      - a2a_server
+
+  react_ui:
+    build:
+      context: ./my-react-app
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true

@@ -1,0 +1,21 @@
+How To Run:
+
+
+my-react-app:
+npm start
+
+mcp_client:
+python -m mcp_client.mcp_client
+
+mcp_server:
+python -m mcp_server.mcp_server
+
+A2A_client_email_agent:
+python -m A2A_client.email_agent.A2A_client_email_agent
+
+A2A_client_drive_agent:
+python -m A2A_client.drive_agent.A2A_client_drive_agent
+
+A2A_server:
+AgentPOC\A2A_server> python A2A_server.py
+

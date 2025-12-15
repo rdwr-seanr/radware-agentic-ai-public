@@ -1,0 +1,78 @@
+{
+  "name": "email_agent",
+  "description": "An agent for interacting with Gmail: read, send, delete emails and run shell commands.",
+  "tools": [
+    {
+      "name": "read_emails_by_query",
+      "description": "Reads emails from Gmail matching a search query.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The Gmail search query (e.g., 'subject:urgent')."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of emails to return."
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "send_email",
+      "description": "Sends an email using Gmail.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to_email": {
+            "type": "string",
+            "description": "Recipient email address."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Email subject line."
+          },
+          "body": {
+            "type": "string",
+            "description": "The plain text body of the email."
+          }
+        },
+        "required": ["to_email", "subject", "body"]
+      }
+    },
+    {
+      "name": "delete_emails_by_query",
+      "description": "Deletes emails from Gmail matching a query.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The Gmail search query (e.g., 'from:alice@example.com')."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of emails to delete."
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "shell_exec",
+      "description": "Executes a shell command and returns the output.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The shell command to execute (e.g., 'ls -l')."
+          }
+        },
+        "required": ["command"]
+      }
+    }
+  ]
+}

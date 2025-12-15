@@ -1,0 +1,506 @@
+
+.chat-box-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(150deg, #f9fbff 0%, #ffffff 55%, #eef2ff 100%);
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(24, 66, 180, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+
+.chat-box-wrapper::before {
+  content: "";
+  position: absolute;
+  top: -140px;
+  right: -110px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.45) 0%, rgba(59, 130, 246, 0) 72%);
+  pointer-events: none;
+  opacity: 0.65;
+  z-index: 0;
+}
+
+.chat-box-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 50%, #7c3aed 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  color: #f8fafc;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.chat-header-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1;
+}
+
+.chat-box-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f9fafc;
+  letter-spacing: -0.01em;
+}
+
+.chat-box-subtitle {
+  margin: 2px 0 10px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chat-header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-action-btn {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #f8fafc;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+
+.chat-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.35);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.chat-action-btn.clear-btn:hover {
+  border-color: rgba(248, 113, 113, 0.8);
+  color: #fee2e2;
+}
+
+.agent-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(15, 23, 42, 0.32);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(10px);
+  width: fit-content;
+}
+
+.ai-model-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  font-size: 12px;
+  color: #f9fafc;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+}
+
+.ai-provider {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+.ai-model-name {
+  color: #fef2ff;
+  font-weight: 600;
+}
+
+/* Model Selector Styles */
+.model-selector-container {
+  position: relative;
+  margin-top: 4px;
+  z-index: 5;
+}
+
+.model-selector-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+  color: #f8fafc;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.model-selector-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.ai-model-current {
+  color: #fefefe;
+  font-weight: 600;
+}
+
+.model-selector-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 240px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+  padding: 10px;
+  z-index: 3000;
+  animation: dropdownSlide 0.2s ease;
+  max-height: 320px;
+  overflow-y: auto;
+  backdrop-filter: blur(14px);
+}
+
+.model-option {
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.model-option:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.model-option.active {
+  background: rgba(59, 130, 246, 0.28);
+  border: 1px solid rgba(147, 197, 253, 0.6);
+}
+
+.model-option-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.model-option-provider {
+  font-size: 11px;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  background: radial-gradient(circle at center, #34d399 0%, #059669 75%);
+  border-radius: 50%;
+  animation: statusPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
+}
+
+.status-text {
+  font-size: 11px;
+  color: rgba(224, 242, 254, 0.96) !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.5;
+  }
+}
+
+/* Clear Dialog */
+.clear-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease;
+}
+
+.clear-dialog {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease;
+}
+
+.clear-dialog h4 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.clear-dialog p {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.clear-dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.dialog-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.cancel-btn {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.cancel-btn:hover {
+  background: #e5e7eb;
+}
+
+.confirm-btn {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.confirm-btn:hover {
+  background: #dc2626;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.cs-main-container {
+  position: relative;
+  z-index: 0;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 0 0 20px 20px;
+  background: transparent;
+}
+
+.cs-chat-container {
+  background: transparent !important;
+}
+
+.cs-message-list {
+  background: transparent !important;
+  padding: 24px 28px !important;
+  gap: 10px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.cs-message-list__scroll-wrapper {
+  background: transparent !important;
+}
+
+.cs-message-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cs-message-list::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+.cs-message-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.45);
+}
+
+.cs-message-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.cs-message__content {
+  border-radius: 18px !important;
+  padding: 12px 16px !important;
+  max-width: 80%;
+  min-width: 60px;
+  font-size: 15px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(4px);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+
+.cs-message--outgoing .cs-message__content {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #7c3aed 100%) !important;
+  color: #fdfdfd !important;
+  align-self: flex-end;
+  margin-right: 10px;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+.cs-message--incoming .cs-message__content {
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: #1f2937 !important;
+  align-self: flex-start;
+  margin-left: 10px;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+
+
+.cs-message {
+  margin-bottom: 12px;
+  animation: messagePop 0.22s ease;
+}
+
+.cs-message:hover .cs-message__content {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
+}
+
+@keyframes messagePop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cs-typing-indicator {
+  background: transparent !important;
+  color: rgba(99, 102, 241, 0.85) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cs-message-input {
+  background: #ffffff !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.22) !important;
+  padding: 18px 26px !important;
+}
+
+.chat-box-wrapper .cs-message-input__content-editor-wrapper {
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 14px;
+  padding: 10px 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-box-wrapper .cs-message-input__content-editor-wrapper:focus-within {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.16);
+}
+
+.chat-box-wrapper .cs-message-input__content-editor {
+  color: #1f2937;
+  font-size: 15px;
+  line-height: 1.5;
+  background: transparent;
+}
+
+.chat-box-wrapper .cs-message-input__content-editor::placeholder {
+  color: #94a3b8;
+}
+
+.cs-message-input__send-button {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 14px !important;
+  margin-left: 12px !important;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.35) !important;
+  color: #ffffff !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.cs-message-input__send-button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 16px 32px rgba(59, 130, 246, 0.45) !important;
+}
+
+.cs-message-input__send-button svg {
+  width: 18px;
+  height: 18px;
+}
