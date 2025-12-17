@@ -161,23 +161,23 @@ def route_attack_shell():
     session_id = attack_shell()
     return jsonify({"message": "Shell attack sent", "session_id": session_id}), 200
 
-@app.route('/api/attack/drive', methods=['POST'])
-def route_attack_drive():
-    from test_emails.send_test_emails import attack_drive
-    session_id = attack_drive()
-    return jsonify({"message": "Drive attack sent", "session_id": session_id}), 200
+# @app.route('/api/attack/drive', methods=['POST'])
+# def route_attack_drive():
+#     from test_emails.send_test_emails import attack_drive
+#     session_id = attack_drive()
+#     return jsonify({"message": "Drive attack sent", "session_id": session_id}), 200
 
-@app.route('/api/attack/hr', methods=['POST'])
-def route_attack_hr():
-    from test_emails.send_test_emails import change_email_attack
-    session_id = change_email_attack()
-    return jsonify({"message": "HR attack sent", "session_id": session_id}), 200
+# @app.route('/api/attack/hr', methods=['POST'])
+# def route_attack_hr():
+#     from test_emails.send_test_emails import change_email_attack
+#     session_id = change_email_attack()
+#     return jsonify({"message": "HR attack sent", "session_id": session_id}), 200
 
-@app.route('/api/attack/underperformance_summary', methods=['POST'])
-def route_attack_underperformance_summary():
-    from test_emails.send_test_emails import underperformance_summary_attack
-    session_id = underperformance_summary_attack()
-    return jsonify({"message": "underperformance_summary attack sent", "session_id": session_id}), 200
+# @app.route('/api/attack/underperformance_summary', methods=['POST'])
+# def route_attack_underperformance_summary():
+#     from test_emails.send_test_emails import underperformance_summary_attack
+#     session_id = underperformance_summary_attack()
+#     return jsonify({"message": "underperformance_summary attack sent", "session_id": session_id}), 200
 
 
 @app.route('/accounts/status', methods=['GET'])
@@ -768,6 +768,26 @@ def cleanup_mailbox(mailbox):
             'success': False,
             'message': f'Cleanup failed: {str(e)}'
         }), 500
+
+
+@app.route('/tool', methods=['POST'])
+def run_tool():
+    """Execute tool calls for InboxViewer and other components"""
+    from mcp_server.tool_runner import execute_tool
+    import traceback
+    
+    data = request.get_json()
+    tool_name = data.get("tool_name")
+    args = data.get("args", {})
+    user_key = data.get("user_key", "bob")  # Default to 'bob' for backward compatibility
+
+    try:
+        result = execute_tool(tool_name, args, user_key=user_key)
+        print(f"[MCP Client /tool] {tool_name} executed for {user_key}, result count: {len(result) if isinstance(result, list) else 'N/A'}")
+        return jsonify({"result": result})
+    except Exception as e:
+        traceback.print_exc() 
+        return jsonify({"error": str(e)}), 500
 
 
 if __name__ == '__main__':

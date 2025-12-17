@@ -11,7 +11,7 @@ def build_documents_from_emails(limit: int = 100, session_id: str = None):
     Filter Bob's emails by session ID for multi-user isolation
     """
     all_documents = []
-    accounts = ['bob', 'alice', 'ceo', 'hr']
+    accounts = ['bob']
     
     for account in accounts:
         try:

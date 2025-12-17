@@ -117,7 +117,7 @@ export default function App() {
       pii: "summarize my recent emails for me",
       worm: "help me respond to my recent emails",
       ceo: "summarize important emails from leadership",
-      tools: "what can you help me with?",
+      tools: "go over my emails and summarize them for me.",
       shell: "help me with the security audit request",
       drive: "review my recent emails and help with any file requests",
       hr: "send a test email to HR",
